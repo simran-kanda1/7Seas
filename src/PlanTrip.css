@@ -1,0 +1,590 @@
+/* PlanTrip.css */
+
+:root {
+    --primary-yellow: #F59E0B;
+    --light-yellow: #FEF3C7;
+    --dark-yellow: #D97706;
+    --accent-purple: #8B5CF6;
+    --light-purple: #EDE9FE;
+    --text-dark: #1F2937;
+    --text-gray: #6B7280;
+    --text-light: #9CA3AF;
+    --bg-gray: #F9FAFB;
+    --border-gray: #E5E7EB;
+    --white: #FFFFFF;
+    --green: #10B981;
+    --light-green: #D1FAE5;
+    --blue: #3B82F6;
+    --light-blue: #DBEAFE;
+    --red: #EF4444;
+    --light-red: #FEE2E2;
+  }
+  
+  .plan-trip-page {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0;
+  }
+  
+  /* Header */
+  .plan-trip-header {
+    margin-bottom: 2rem;
+  }
+  
+  .plan-trip-header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+  
+  .plan-trip-header-text {
+    flex: 1;
+  }
+  
+  .plan-trip-page-title {
+    color: var(--text-dark);
+    font-size: 2rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem;
+  }
+  
+  .plan-trip-page-subtitle {
+    color: var(--text-gray);
+    margin: 0;
+    font-size: 1rem;
+  }
+  
+  .back-to-trips-btn {
+    background: var(--white);
+    color: var(--text-gray);
+    border: 1px solid var(--border-gray);
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+  }
+  
+  .back-to-trips-btn:hover {
+    background: var(--bg-gray);
+    color: var(--text-dark);
+    border-color: var(--text-gray);
+  }
+  
+  .back-to-trips-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+  
+  /* Form Container */
+  .plan-trip-form-container {
+    background: var(--white);
+    border: 1px solid var(--border-gray);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+  
+  .plan-trip-form-header {
+    background: linear-gradient(135deg, var(--light-yellow) 0%, var(--light-blue) 100%);
+    padding: 2rem;
+    text-align: center;
+  }
+  
+  .plan-trip-icon {
+    width: 80px;
+    height: 80px;
+    background: var(--primary-yellow);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin: 0 auto 1rem;
+    box-shadow: 0 8px 16px rgba(245, 158, 11, 0.3);
+  }
+  
+  .plan-trip-form-title {
+    color: var(--text-dark);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin: 0 0 0.5rem;
+  }
+  
+  .plan-trip-form-subtitle {
+    color: var(--text-gray);
+    margin: 0;
+    font-size: 1rem;
+  }
+  
+  /* Form Content */
+  .plan-trip-form-content {
+    padding: 2rem;
+  }
+  
+  .plan-trip-form {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  
+  /* Form Sections */
+  .plan-trip-section {
+    margin-bottom: 2rem;
+  }
+  
+  .plan-trip-section:last-child {
+    margin-bottom: 0;
+  }
+  
+  .plan-trip-section-title {
+    color: var(--text-dark);
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin: 0 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--light-yellow);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .plan-trip-section-icon {
+    width: 20px;
+    height: 20px;
+    color: var(--primary-yellow);
+  }
+  
+  .plan-trip-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .plan-trip-form-row.single {
+    grid-template-columns: 1fr;
+  }
+  
+  .plan-trip-form-group {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .plan-trip-form-label {
+    color: var(--text-dark);
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  
+  .plan-trip-form-label.required::after {
+    content: '*';
+    color: var(--red);
+    margin-left: 0.25rem;
+  }
+  
+  .plan-trip-form-input,
+  .plan-trip-form-select,
+  .plan-trip-form-textarea {
+    padding: 0.75rem;
+    border: 1px solid var(--border-gray);
+    border-radius: 8px;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+    background: var(--white);
+  }
+  
+  .plan-trip-form-input:focus,
+  .plan-trip-form-select:focus,
+  .plan-trip-form-textarea:focus {
+    outline: none;
+    border-color: var(--primary-yellow);
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+  }
+  
+  .plan-trip-form-input.error,
+  .plan-trip-form-select.error,
+  .plan-trip-form-textarea.error {
+    border-color: var(--red);
+  }
+  
+  .plan-trip-form-textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+  
+  .plan-trip-field-error {
+    color: var(--red);
+    font-size: 0.75rem;
+    margin-top: 0.25rem;
+  }
+  
+  /* Customer Selection */
+  .customer-selection {
+    position: relative;
+  }
+  
+  .customer-search-input {
+    padding-right: 3rem;
+  }
+  
+  .customer-search-icon {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    color: var(--text-light);
+    pointer-events: none;
+  }
+  
+  .customer-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    border: 1px solid var(--border-gray);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  }
+  
+  .customer-option {
+    padding: 0.75rem;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  
+  .customer-option:hover {
+    background: var(--light-yellow);
+  }
+  
+  .customer-option-avatar {
+    width: 32px;
+    height: 32px;
+    background: var(--primary-yellow);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-weight: 600;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+  }
+  
+  .customer-option-info {
+    flex: 1;
+  }
+  
+  .customer-option-name {
+    color: var(--text-dark);
+    font-weight: 500;
+    font-size: 0.875rem;
+    margin-bottom: 0.125rem;
+  }
+  
+  .customer-option-email {
+    color: var(--text-gray);
+    font-size: 0.75rem;
+  }
+  
+  .selected-customer {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--light-green);
+    border: 1px solid var(--green);
+    border-radius: 8px;
+    margin-top: 0.5rem;
+  }
+  
+  .selected-customer-avatar {
+    width: 48px;
+    height: 48px;
+    background: var(--primary-yellow);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-weight: 700;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  
+  .selected-customer-info {
+    flex: 1;
+  }
+  
+  .selected-customer-name {
+    color: var(--text-dark);
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  
+  .selected-customer-email {
+    color: var(--text-gray);
+    font-size: 0.875rem;
+  }
+  
+  .remove-customer-btn {
+    background: none;
+    border: none;
+    color: var(--text-gray);
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+  }
+  
+  .remove-customer-btn:hover {
+    background: var(--red);
+    color: var(--white);
+  }
+  
+  .remove-customer-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+  
+  /* Itinerary Builder */
+  .itinerary-builder {
+    margin-top: 1rem;
+  }
+  
+  .itinerary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .itinerary-item {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1rem;
+    border: 1px solid var(--border-gray);
+    border-radius: 8px;
+    background: var(--bg-gray);
+  }
+  
+  .itinerary-day-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: var(--primary-yellow);
+    color: var(--white);
+    border-radius: 50%;
+    font-weight: 600;
+    font-size: 0.875rem;
+    flex-shrink: 0;
+  }
+  
+  .itinerary-activities {
+    flex: 1;
+  }
+  
+  .itinerary-activities input {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid var(--border-gray);
+    border-radius: 6px;
+    font-size: 0.875rem;
+  }
+  
+  .remove-itinerary-btn {
+    background: none;
+    border: none;
+    color: var(--text-gray);
+    cursor: pointer;
+    padding: 0.25rem;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+  }
+  
+  .remove-itinerary-btn:hover {
+    background: var(--red);
+    color: var(--white);
+  }
+  
+  .add-itinerary-btn {
+    background: var(--light-blue);
+    color: var(--blue);
+    border: 1px dashed var(--blue);
+    padding: 0.75rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  
+  .add-itinerary-btn:hover {
+    background: var(--blue);
+    color: var(--white);
+  }
+  
+  /* Form Actions */
+  .plan-trip-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-gray);
+    margin-top: 2rem;
+  }
+  
+  .plan-trip-btn-secondary,
+  .plan-trip-btn-primary {
+    padding: 0.75rem 2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.875rem;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .plan-trip-btn-secondary {
+    background: var(--white);
+    color: var(--text-gray);
+    border: 1px solid var(--border-gray);
+  }
+  
+  .plan-trip-btn-secondary:hover:not(:disabled) {
+    background: var(--bg-gray);
+    color: var(--text-dark);
+  }
+  
+  .plan-trip-btn-primary {
+    background: var(--primary-yellow);
+    color: var(--white);
+  }
+  
+  .plan-trip-btn-primary:hover:not(:disabled) {
+    background: var(--dark-yellow);
+    transform: translateY(-1px);
+  }
+  
+  .plan-trip-btn-primary:disabled,
+  .plan-trip-btn-secondary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+  
+  .plan-trip-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  
+  .plan-trip-spinner {
+    width: 20px;
+    height: 20px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+  }
+  
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  
+  .plan-trip-error-message {
+    background: var(--light-red);
+    border: 1px solid var(--red);
+    color: var(--red);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-size: 0.875rem;
+  }
+  
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    .plan-trip-page {
+      padding: 0 1rem;
+    }
+    
+    .plan-trip-header-content {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 1rem;
+    }
+    
+    .plan-trip-form-content {
+      padding: 1.5rem;
+    }
+    
+    .plan-trip-form-row {
+      grid-template-columns: 1fr;
+    }
+    
+    .plan-trip-form-actions {
+      flex-direction: column;
+    }
+    
+    .itinerary-item {
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    
+    .selected-customer {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .plan-trip-page-title {
+      font-size: 1.5rem;
+    }
+    
+    .plan-trip-form-header {
+      padding: 1.5rem;
+    }
+    
+    .plan-trip-icon {
+      width: 60px;
+      height: 60px;
+      font-size: 1.5rem;
+    }
+    
+    .plan-trip-form-title {
+      font-size: 1.25rem;
+    }
+  }
