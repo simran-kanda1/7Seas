@@ -12,9 +12,11 @@ const CustomerDetailModal = ({ customer, onClose, onCustomerUpdate }) => {
   const [activeTab, setActiveTab] = useState('info');
   const [showEditModal, setShowEditModal] = useState(false);
   const [currentCustomer, setCurrentCustomer] = useState(customer);
+  const [passportExpiryStatus, setPassportExpiryStatus] = useState(null);
 
   useEffect(() => {
     setCurrentCustomer(customer);
+    checkPassportExpiry(customer);
   }, [customer]);
 
   useEffect(() => {
@@ -48,6 +50,44 @@ const CustomerDetailModal = ({ customer, onClose, onCustomerUpdate }) => {
       }
     };
   }, [currentCustomer.id, currentCustomer.name]);
+
+  const checkPassportExpiry = (cust) => {
+    if (!cust.passport?.expiryDate) {
+      setPassportExpiryStatus(null);
+      return;
+    }
+
+    const today = new Date();
+    const expiry = new Date(cust.passport.expiryDate);
+    const diffTime = expiry - today;
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    const diffMonths = diffDays / 30;
+
+    if (diffDays < 0) {
+      setPassportExpiryStatus({
+        level: 'expired',
+        message: '⚠️ EXPIRED: This passport has already expired!',
+        color: '#EF4444',
+        bgColor: '#FEE2E2'
+      });
+    } else if (diffMonths < 6) {
+      setPassportExpiryStatus({
+        level: 'critical',
+        message: '🔴 ALERT: Passport expires in less than 6 months! Many countries require 6 months validity.',
+        color: '#EF4444',
+        bgColor: '#FEE2E2'
+      });
+    } else if (diffMonths < 12) {
+      setPassportExpiryStatus({
+        level: 'warning',
+        message: '🟡 WARNING: Passport expires in less than 1 year.',
+        color: '#F59E0B',
+        bgColor: '#FEF3C7'
+      });
+    } else {
+      setPassportExpiryStatus(null);
+    }
+  };
 
   const handleEditSuccess = () => {
     setShowEditModal(false);
@@ -154,6 +194,22 @@ const CustomerDetailModal = ({ customer, onClose, onCustomerUpdate }) => {
           <div className="modal-content">
             {activeTab === 'info' && (
               <div className="customer-info-content">
+                {/* Passport Expiry Alert - Show at top if exists */}
+                {passportExpiryStatus && (
+                  <div style={{
+                    padding: '1rem',
+                    marginBottom: '2rem',
+                    borderRadius: '8px',
+                    backgroundColor: passportExpiryStatus.bgColor,
+                    border: `2px solid ${passportExpiryStatus.color}`,
+                    color: passportExpiryStatus.level === 'expired' || passportExpiryStatus.level === 'critical' ? '#991B1B' : '#92400E',
+                    fontWeight: '600',
+                    fontSize: '0.875rem'
+                  }}>
+                    {passportExpiryStatus.message}
+                  </div>
+                )}
+
                 {/* Contact Information */}
                 <div className="info-section">
                   <h3 className="section-title">Contact Information</h3>
@@ -177,6 +233,37 @@ const CustomerDetailModal = ({ customer, onClose, onCustomerUpdate }) => {
                   </div>
                 </div>
 
+                {/* NEW: Address Information */}
+                {currentCustomer.address && (currentCustomer.address.street || currentCustomer.address.city) && (
+                  <div className="info-section">
+                    <h3 className="section-title">Address</h3>
+                    <div className="info-grid">
+                      {currentCustomer.address.street && (
+                        <div className="info-item" style={{ gridColumn: '1 / -1' }}>
+                          <label>Street Address</label>
+                          <span>{currentCustomer.address.street}</span>
+                        </div>
+                      )}
+                      <div className="info-item">
+                        <label>City</label>
+                        <span>{currentCustomer.address.city || 'Not provided'}</span>
+                      </div>
+                      <div className="info-item">
+                        <label>State/Province</label>
+                        <span>{currentCustomer.address.state || 'Not provided'}</span>
+                      </div>
+                      <div className="info-item">
+                        <label>ZIP/Postal Code</label>
+                        <span>{currentCustomer.address.zipCode || 'Not provided'}</span>
+                      </div>
+                      <div className="info-item">
+                        <label>Country</label>
+                        <span>{currentCustomer.address.country || 'Not provided'}</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
                 {/* Travel Preferences */}
                 {currentCustomer.preferences && (
                   <div className="info-section">
@@ -189,6 +276,16 @@ const CustomerDetailModal = ({ customer, onClose, onCustomerUpdate }) => {
                       <div className="info-item">
                         <label>Budget Range</label>
                         <span className="capitalize">{currentCustomer.preferences.budget || 'Not specified'}</span>
+                      </div>
+                      {/* NEW: Airline Seat Preference */}
+                      <div className="info-item">
+                        <label>Preferred Airline Seat</label>
+                        <span className="capitalize">{currentCustomer.preferences.preferredAirlineSeat || 'Not specified'}</span>
+                      </div>
+                      {/* NEW: Hotel Room Preference */}
+                      <div className="info-item">
+                        <label>Preferred Hotel Room</label>
+                        <span className="capitalize">{currentCustomer.preferences.preferredHotelRoom || 'Not specified'}</span>
                       </div>
                     </div>
                     {currentCustomer.preferences.interests && currentCustomer.preferences.interests.length > 0 && (
@@ -204,35 +301,85 @@ const CustomerDetailModal = ({ customer, onClose, onCustomerUpdate }) => {
                   </div>
                 )}
 
-                {/* Passport Information */}
-                {currentCustomer.passport && (currentCustomer.passport.number || currentCustomer.passport.country) && (
+                {/* NEW: Airline Membership Information */}
+                {currentCustomer.airlineMembership && (currentCustomer.airlineMembership.airline || currentCustomer.airlineMembership.membershipNumber) && (
+                  <div className="info-section">
+                    <h3 className="section-title">Airline Membership</h3>
+                    <div className="info-grid">
+                      <div className="info-item">
+                        <label>Preferred Airline</label>
+                        <span>{currentCustomer.airlineMembership.airline || 'Not provided'}</span>
+                      </div>
+                      <div className="info-item">
+                        <label>Membership Number</label>
+                        <span>{currentCustomer.airlineMembership.membershipNumber || 'Not provided'}</span>
+                      </div>
+                      <div className="info-item">
+                        <label>Membership Tier</label>
+                        <span>{currentCustomer.airlineMembership.tier || 'Not provided'}</span>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {/* ENHANCED: Passport Information */}
+                {currentCustomer.passport && (currentCustomer.passport.number || currentCustomer.passport.fullName) && (
                   <div className="info-section">
                     <h3 className="section-title">Passport Information</h3>
                     <div className="info-grid">
+                      {currentCustomer.passport.fullName && (
+                        <div className="info-item">
+                          <label>Full Name (as on Passport)</label>
+                          <span>{currentCustomer.passport.fullName}</span>
+                        </div>
+                      )}
                       <div className="info-item">
                         <label>Passport Number</label>
                         <span>{currentCustomer.passport.number || 'Not provided'}</span>
                       </div>
+                      {currentCustomer.passport.dateOfBirth && (
+                        <div className="info-item">
+                          <label>Date of Birth</label>
+                          <span>{currentCustomer.passport.dateOfBirth}</span>
+                        </div>
+                      )}
                       <div className="info-item">
-                        <label>Issuing Country</label>
+                        <label>Nationality</label>
                         <span>{currentCustomer.passport.country || 'Not provided'}</span>
                       </div>
+                      {currentCustomer.passport.placeOfIssue && (
+                        <div className="info-item">
+                          <label>Place of Issue</label>
+                          <span>{currentCustomer.passport.placeOfIssue}</span>
+                        </div>
+                      )}
+                      {currentCustomer.passport.countryOfIssue && (
+                        <div className="info-item">
+                          <label>Country of Issue</label>
+                          <span>{currentCustomer.passport.countryOfIssue}</span>
+                        </div>
+                      )}
                       <div className="info-item">
                         <label>Issue Date</label>
                         <span>{currentCustomer.passport.issueDate || 'Not provided'}</span>
                       </div>
                       <div className="info-item">
                         <label>Expiry Date</label>
-                        <span>{currentCustomer.passport.expiryDate || 'Not provided'}</span>
+                        <span style={passportExpiryStatus ? {
+                          color: passportExpiryStatus.color,
+                          fontWeight: '700'
+                        } : {}}>
+                          {currentCustomer.passport.expiryDate || 'Not provided'}
+                        </span>
                       </div>
                     </div>
                   </div>
                 )}
 
-                {/* Payment Information */}
+                {/* ENHANCED: Payment Information */}
                 {currentCustomer.paymentInfo && (currentCustomer.paymentInfo.type || currentCustomer.paymentInfo.cardNumber) && (
                   <div className="info-section">
-                    <h3 className="section-title">Payment Information</h3>
+                    <h3 className="section-title">Credit Card Information</h3>
                     <div className="info-grid">
                       <div className="info-item">
                         <label>Card Type</label>
@@ -250,6 +397,12 @@ const CustomerDetailModal = ({ customer, onClose, onCustomerUpdate }) => {
                         <label>Expiry Date</label>
                         <span>{currentCustomer.paymentInfo.expiryDate || 'Not provided'}</span>
                       </div>
+                      {currentCustomer.paymentInfo.billingZip && (
+                        <div className="info-item">
+                          <label>Billing ZIP Code</label>
+                          <span>{currentCustomer.paymentInfo.billingZip}</span>
+                        </div>
+                      )}
                     </div>
                   </div>
                 )}

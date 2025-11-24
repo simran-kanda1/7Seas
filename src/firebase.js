@@ -1,17 +1,34 @@
-// firebase.js
+// firebase.js - UPDATED to use environment variables
 import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 
-// Your web app's Firebase configuration
+// Firebase configuration using environment variables
 const firebaseConfig = {
-    apiKey: "AIzaSyDA8qelAuksAzXBNlHYvohofTuje5C3TdY",
-    authDomain: "seasnavigatorcrm.firebaseapp.com",
-    projectId: "seasnavigatorcrm",
-    storageBucket: "seasnavigatorcrm.firebasestorage.app",
-    messagingSenderId: "932113452379",
-    appId: "1:932113452379:web:9b2f2a59a342fb376a9e7e"
-  };
+    apiKey: process.env.REACT_APP_FIREBASE_API_KEY,
+    authDomain: process.env.REACT_APP_FIREBASE_AUTH_DOMAIN,
+    projectId: process.env.REACT_APP_FIREBASE_PROJECT_ID,
+    storageBucket: process.env.REACT_APP_FIREBASE_STORAGE_BUCKET,
+    messagingSenderId: process.env.REACT_APP_FIREBASE_MESSAGING_SENDER_ID,
+    appId: process.env.REACT_APP_FIREBASE_APP_ID
+};
+
+// Validate that all required environment variables are present
+const requiredEnvVars = [
+    'REACT_APP_FIREBASE_API_KEY',
+    'REACT_APP_FIREBASE_AUTH_DOMAIN',
+    'REACT_APP_FIREBASE_PROJECT_ID',
+    'REACT_APP_FIREBASE_STORAGE_BUCKET',
+    'REACT_APP_FIREBASE_MESSAGING_SENDER_ID',
+    'REACT_APP_FIREBASE_APP_ID'
+];
+
+const missingEnvVars = requiredEnvVars.filter(varName => !process.env[varName]);
+
+if (missingEnvVars.length > 0) {
+    console.error('Missing required environment variables:', missingEnvVars.join(', '));
+    throw new Error(`Missing Firebase configuration. Please check your .env file.`);
+}
 
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
