@@ -141,6 +141,58 @@
   overflow: hidden;
 }
 
+/* Passport Alert Cards - Light backgrounds */
+.customer-card.passport-alert-expired {
+  background: #FEF2F2;
+  border-left: 4px solid #DC2626;
+}
+
+.customer-card.passport-alert-critical {
+  background: #FEF2F2;
+  border-left: 4px solid #DC2626;
+}
+
+.customer-card.passport-alert-warning {
+  background: #FFFBEB;
+  border-left: 4px solid #F59E0B;
+}
+
+/* Passport Alert Banner */
+.passport-alert-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin: -1.5rem -1.5rem 1rem -1.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-bottom: 1px solid;
+}
+
+.passport-alert-banner.passport-alert-expired {
+  background: #FEE2E2;
+  color: #991B1B;
+  border-bottom-color: #FCA5A5;
+}
+
+.passport-alert-banner.passport-alert-critical {
+  background: #FEE2E2;
+  color: #991B1B;
+  border-bottom-color: #FCA5A5;
+}
+
+.passport-alert-banner.passport-alert-warning {
+  background: #FEF3C7;
+  color: #92400E;
+  border-bottom-color: #FDE68A;
+}
+
+.passport-alert-banner .alert-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
 .customer-card:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);

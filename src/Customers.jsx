@@ -77,7 +77,41 @@ const Customers = () => {
 
   const formatCardNumber = (cardNumber) => {
     if (!cardNumber) return '';
-    return `•••• ••••${cardNumber.slice(-4)}`;
+    return `â€¢â€¢â€¢â€¢ â€¢â€¢â€¢â€¢${cardNumber.slice(-4)}`;
+  };
+
+  const checkPassportExpiry = (customer) => {
+    if (!customer.passport || !customer.passport.expiryDate) {
+      return null; // No passport data
+    }
+
+    const today = new Date();
+    const expiryDate = new Date(customer.passport.expiryDate);
+    const diffTime = expiryDate - today;
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    const diffMonths = diffDays / 30;
+
+    if (diffDays < 0) {
+      return {
+        level: 'expired',
+        message: '⚠️ EXPIRED: Passport has expired!',
+        className: 'passport-alert-expired'
+      };
+    } else if (diffMonths < 6) {
+      return {
+        level: 'critical',
+        message: '🔴 ALERT: Passport expires in less than 6 months!',
+        className: 'passport-alert-critical'
+      };
+    } else if (diffMonths < 12) {
+      return {
+        level: 'warning',
+        message: '🟡 WARNING: Passport expires in less than 1 year.',
+        className: 'passport-alert-warning'
+      };
+    }
+
+    return null; // Passport is valid for more than 12 months
   };
 
   if (loading) {
@@ -139,18 +173,31 @@ const Customers = () => {
             }
           </div>
         ) : (
-          filteredCustomers.map((customer) => (
+          filteredCustomers.map((customer) => {
+            const passportAlert = checkPassportExpiry(customer);
+            
+            return (
             <div 
               key={customer.id} 
-              className="customer-card"
+              className={`customer-card ${passportAlert ? passportAlert.className : ''}`}
               onClick={() => handleCustomerClick(customer)}
             >
+              {/* Passport Alert Banner */}
+              {passportAlert && (
+                <div className={`passport-alert-banner ${passportAlert.className}`}>
+                  <svg className="alert-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                  </svg>
+                  <span>{passportAlert.message}</span>
+                </div>
+              )}
+              
               <div className="customer-card-content">
                 <div className="customer-main-info">
                   <div className="customer-avatar">
                     {getInitials(customer.name)}
                     {customer.status === 'vip' && (
-                      <div className="vip-crown">👑</div>
+                      <div className="vip-crown">ðŸ‘‘</div>
                     )}
                   </div>
                   <div className="customer-details">
@@ -214,7 +261,8 @@ const Customers = () => {
                 </div>
               </div>
             </div>
-          ))
+            );
+          })
         )}
       </div>
 
